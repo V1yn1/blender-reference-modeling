@@ -127,6 +127,11 @@ measured scale, in a collection excluded from render, so you can model directly 
 
 ## Phase 3: Build part by part, comparing every piece
 
+Hard-surface parts (panels, frames, bolts, gears, housings, rigid weapon parts) can be built much faster with the
+`sculta` skill: script them in Sculta, export `.glb` (or `.blend`), import into this scene, then compare as below.
+The comparison rules do not change. Organic and character parts stay in Blender.
+
+
 Order: big masses and silhouette first, then secondary forms, then small details, then materials and textures.
 For **each part**:
 1. Build it on top of the reference image planes, with names that match `spec.json`.
