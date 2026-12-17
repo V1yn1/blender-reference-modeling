@@ -1,6 +1,6 @@
 ---
 name: blender-reference-modeling
-description: Reference-exact 3D modeling in Blender (via the Blender MCP or headless blender.exe). Use whenever the user asks to model, build, sculpt, recreate or fix a 3D model/asset/prop/weapon/character/vehicle in Blender, or to turn an image/concept into a Blender model. It requires a full 360 reference (8 turnaround views + top + bottom), generated with an image generator such as Codex, Gemini or ForgeGUI, or supplied by the user. If no generator is available and references are missing, it stops and asks. It compares every part against the reference and keeps fixing until the model matches exactly, restarts from zero when fixing stalls, and runs a full verification (textures, weapon grip, z-fighting, clipping, floating or missing parts, perspective and proportion errors) before delivery.
+description: Reference-exact 3D modeling in Blender (via the Blender MCP or headless blender.exe). Use whenever the user asks to model, build, sculpt, recreate or fix a 3D model/asset/prop/weapon/character/vehicle in Blender, or to turn an image/concept into a Blender model. It requires a full 360 reference (8 turnaround views + top + bottom), generated with Gemini (Nano Banana 3) in the owner's Chrome, or supplied by the user. If no generator is available and references are missing, it stops and asks. It compares every part against the reference and keeps fixing until the model matches exactly, restarts from zero when fixing stalls, and runs a full verification (textures, weapon grip, z-fighting, clipping, floating or missing parts, perspective and proportion errors) before delivery.
 ---
 
 # Blender reference-exact modeling
@@ -83,16 +83,15 @@ choice into `spec.json`.
 image. If all 10 are covered, go to C. If views are missing, go to B to generate **only the missing views**,
 conditioned on the user's images (pass them as input images) so the design stays identical.
 
-**B. Find a generator.** Look in this order and use the first one that works:
-1. **Codex CLI** (`where codex`). Image generation is a stable Codex feature. Run, for example:
-   `codex exec --skip-git-repo-check -s workspace-write -C "<work>/refs" -i <input refs...> "<prompt> Save the final image as ref_<view>.png in the current directory."`
-   If the file doesn't appear, take the newest PNG under `~/.codex/generated_images/` and copy it in.
-2. **MCP image tools.** Use ToolSearch for "generate image" and "image generation". Example: ForgeGUI
-   `generation_image`, or any Gemini, Imagen, OpenAI or Flux tool. Use it only if it actually returns an image file or URL you can save.
-3. **Gemini CLI** (`where gemini`). This counts only if an image extension such as nanobanana appears in
-   `gemini extensions list`. Plain Gemini CLI can't create images.
+**B. Generate with Gemini.** Gemini web (Nano Banana 3) in the owner's Chrome is the only image generator in this
+studio. Rules:
+- Open `https://gemini.google.com/image` in a new Chrome tab (Claude in Chrome tools). The owner is already signed in;
+  never sign in, sign out or change account settings.
+- One chat per image, driven from the main session only, never from parallel subagents.
+- Attach the input images, ask for one view, and save the result as `<work>/refs/ref_<view>.png`.
+- If Gemini is unavailable or reports a usage limit, stop and tell the owner which views are missing.
 
-If nothing works: **STOP.** Tell the user no image generator is connected and ask for reference images
+If Gemini can't produce the images: **STOP.** Tell the user no image generator is available and ask for reference images
 of the 10 views (list them by name with the descriptions above). Don't continue until they arrive.
 
 Generation rules (full prompts in `references/generation_prompts.md`):

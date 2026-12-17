@@ -8,7 +8,7 @@ keeps fixing until the model matches, and runs a technical verification before h
 
 1. **Reference gate.** It needs 10 views: front, back, left, right, the four 3/4 views, top and bottom.
    - If you give images, it generates only the missing views from them.
-   - Otherwise it uses an image generator: Codex CLI, any image-generation MCP (for example ForgeGUI), or Gemini CLI with an image extension.
+   - Otherwise it uses Gemini (Nano Banana 3) in your Chrome, signed in to Gemini.
    - **If no generator is available and views are missing, it stops and asks you for them.**
    - It also checks that the views agree with each other, so a reference with perspective errors is regenerated before modeling starts.
 2. **Spec sheet.** Every visible part, with its count, color and size, the overall dimensions, and the weapon grip data.
@@ -30,7 +30,7 @@ keeps fixing until the model matches, and runs a technical verification before h
 - Either a Blender MCP server connected to Claude Code (for example [blender-mcp](https://github.com/ahujasid/blender-mcp)),
   or Blender's headless mode (`blender -b`), which the scripts also support.
 - Python 3 with `Pillow` and `numpy` (for `compare_views.py` and `split_sheet.py`).
-- Optional, to generate references: [Codex CLI](https://github.com/openai/codex) with image generation, or any image-generation MCP.
+- Optional, to generate references: Gemini web (Nano Banana 3) in Chrome, signed in to Gemini.
 
 ## Install
 

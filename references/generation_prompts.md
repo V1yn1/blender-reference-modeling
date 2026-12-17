@@ -1,6 +1,6 @@
 # Reference generation prompts
 
-Use these with whichever generator you found (Codex CLI, an MCP image tool, or Gemini with an image extension).
+Use these with Gemini web (Nano Banana 3) in the owner's Chrome: one chat per image, attaching the input images each step lists.
 Replace `<OBJECT>` with a detailed description that covers shape, materials, colors, every distinct part, wear,
 and style (realistic, stylized or low-poly). Reuse **exactly the same `<OBJECT>` text** in every prompt.
 
